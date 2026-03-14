@@ -322,7 +322,7 @@ def get_bounds(non_keys):
     bounds = {}
     for non_k in non_keys:
         k = non_k.split(".")[1]
-        domain = [-np.Infinity, np.Infinity]
+        domain = [-np.inf, np.inf]
         for op in non_keys[non_k]:
             if '>' in op:
                 domain[0] = non_keys[non_k][op]

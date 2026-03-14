@@ -259,7 +259,7 @@ def vec_sel_single_table_query(
     tbl = list(conditions.keys())[0]
     conds = conditions[tbl]
 
-    # sz_min = np.Infinity
+    # sz_min = np.inf
     # if tbl == "votes":
     #     logger.warning("hahha")
     # logger.warning("conds %s", conds)

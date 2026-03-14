@@ -44,7 +44,7 @@ class TestApproximateEngineMethodUniteTest(unittest.TestCase):
         self.assertEqual(conditions['badges']
                          [0].non_key, "badges.col")
         self.assertEqual(conditions['badges']
-                         [0].non_key_condition, [-np.Infinity, 20])
+                         [0].non_key_condition, [-np.inf, 20])
         self.assertDictEqual(conditions['badges']
                              [0].to_join, {})
 
@@ -60,7 +60,7 @@ class TestApproximateEngineMethodUniteTest(unittest.TestCase):
         self.assertEqual(conditions['badges']
                          [0].non_key, "badges.col")
         self.assertEqual(conditions['badges']
-                         [0].non_key_condition, [-np.Infinity, 20])
+                         [0].non_key_condition, [-np.inf, 20])
         self.assertEqual(conditions['badges']
                          [1].non_key_condition, [0.5, 1.5])
         self.assertDictEqual(conditions['badges']
@@ -105,7 +105,7 @@ class TestApproximateEngineMethodUniteTest(unittest.TestCase):
         self.assertEqual(conditions['comments']
                          [0].non_key_condition, [0, 10])
         self.assertEqual(conditions['comments']
-                         [1].non_key_condition, [-np.Infinity, 201])
+                         [1].non_key_condition, [-np.inf, 201])
 
     def test_combine_selectivity_grid_with_two_arrays(self):
         b = np.array([

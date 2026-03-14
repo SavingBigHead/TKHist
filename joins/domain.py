@@ -10,8 +10,8 @@ from joins.base_logger import logger
 class Domain:
     def __init__(
         self,
-        mins=-np.Infinity,
-        maxs=np.Infinity,
+        mins=-np.inf,
+        maxs=np.inf,
         left=False,
         right=True,
         is_categorical=True,
@@ -254,7 +254,7 @@ def generate_push_down_conditions(tables_all, table_query, join_cond, join_keys)
             # push down single table condition
             single_table_conditions = []
             for non_key in table_query[tbl]:
-                condition = Domain(-np.Infinity, np.Infinity)
+                condition = Domain(-np.inf, np.inf)
                 for op in table_query[tbl][non_key]:
                     val = table_query[tbl][non_key][op]
                     if "<=" in op:
@@ -311,7 +311,7 @@ def generate_push_down_conditions(tables_all, table_query, join_cond, join_keys)
             # push down single table condition
             single_table_conditions = []
             for non_key in table_query[tbl]:
-                condition = Domain(-np.Infinity, np.Infinity, True, True)
+                condition = Domain(-np.inf, np.inf, True, True)
                 for op in table_query[tbl][non_key]:
                     val = table_query[tbl][non_key][op]
                     if "<=" in op:

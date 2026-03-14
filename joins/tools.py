@@ -18,7 +18,7 @@ def convert_time_to_int(data_folder):
             df_rows = pd.read_csv(csv_file_location)
             for attribute in df_rows.columns:
                 if "Date" in attribute:
-                    if df_rows[attribute].values.dtype == "object":
+                    if pd.api.types.is_string_dtype(df_rows[attribute]):
                         new_value = []
                         for value in df_rows[attribute].values:
                             new_value.append(timestamp_transorform(value))
